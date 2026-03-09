@@ -1,0 +1,122 @@
+.figma-hero {
+    position: relative;
+    min-height: 100vh;
+    background-size: cover;
+    background-position: right center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    transition: background-image 1.5s ease-in-out;
+}
+
+.figma-hero-overlay {
+    position: absolute;
+    inset: 0;
+    /* Simulate the diagonal/fade from the Figma design */
+    background: linear-gradient(95deg, rgba(29, 32, 38, 0.98) 0%, rgba(29, 32, 38, 0.95) 45%, rgba(0, 0, 0, 0) 80%);
+    z-index: 1;
+}
+
+.figma-hero-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.figma-hero-content {
+    max-width: 550px;
+    padding-top: 60px;
+    /* offset for nav */
+}
+
+.figma-hero-title {
+    font-size: 58px;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 40px;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+}
+
+.figma-hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--accent-lime);
+    color: #000;
+    border: none;
+    padding: 14px 28px;
+    font-size: 14px;
+    font-weight: 800;
+    box-shadow: none;
+    border-radius: 4px;
+    /* Figma looks like slightly rounded rects */
+    margin-bottom: 60px;
+    transition: all 0.3s ease;
+}
+
+.figma-hero-btn:hover:not(:disabled) {
+    background-color: #d4ec31;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(192, 215, 45, 0.3);
+}
+
+.figma-feature-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 12px;
+}
+
+.figma-feature-card {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    padding: 12px;
+    max-width: 380px;
+}
+
+.ffc-img {
+    width: 90px;
+    height: 70px;
+    border-radius: 4px;
+    background-size: cover;
+    background-position: center;
+    margin-right: 16px;
+}
+
+.ffc-details {
+    flex: 1;
+    border-left: 2px solid rgba(255, 255, 255, 0.2);
+    padding-left: 16px;
+}
+
+.ffc-details strong {
+    display: block;
+    font-size: 15px;
+    color: #fff;
+    margin-bottom: 4px;
+    font-weight: 700;
+}
+
+.ffc-details p {
+    font-size: 11px;
+    line-height: 1.4;
+    color: #ccc;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .figma-hero-overlay {
+        background: rgba(29, 32, 38, 0.9);
+    }
+
+    .figma-hero-title {
+        font-size: 42px;
+    }
+}

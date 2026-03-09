@@ -1,0 +1,189 @@
+generator client {
+  provider   = "prisma-client-js"
+  engineType = "binary"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  SUPPLIER_ADMIN
+  OPS_ADMIN
+  SUPER_ADMIN
+}
+
+enum SupplierStatus {
+  ACTIVE
+  SUSPENDED
+  PENDING
+}
+
+enum ProductCategory {
+  BEEF
+  LAMB
+  POULTRY
+  GOAT
+}
+
+enum ProductStatus {
+  LIVE
+  HIDDEN
+}
+
+enum OrderStatus {
+  PENDING_PAYMENT
+  CONFIRMED
+  IN_PREPARATION
+  READY_FOR_PICKUP
+  OUT_FOR_DELIVERY
+  DELIVERED
+  ISSUE_FLAGGED
+  CANCELLED
+  REFUNDED
+}
+
+enum Texture {
+  Fine
+  Medium
+  Coarse
+}
+
+enum Grind {
+  Once
+  Twice
+}
+
+enum MincedFatLevel {
+  Standard
+  Lean
+  Extra_Lean
+}
+
+model User {
+  id           String    @id @default(uuid())
+  email        String    @unique
+  passwordHash String
+  role         Role
+  supplierId   String?
+  supplier     Supplier? @relation(fields: [supplierId], references: [id])
+  customer     Customer?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Customer {
+  id        String    @id @default(uuid())
+  userId    String?   @unique
+  user      User?     @relation(fields: [userId], references: [id])
+  firstName String
+  lastName  String
+  email     String
+  phone     String
+  addresses Address[]
+  orders    Order[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Address {
+  id                   String    @id @default(uuid())
+  customerId           String?
+  customer             Customer? @relation(fields: [customerId], references: [id])
+  line1                String
+  line2                String?
+  postcode             String
+  deliveryInstructions String?
+  orders               Order[]
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+}
+
+model Supplier {
+  id            String         @id @default(uuid())
+  name          String
+  contactName   String
+  phone         String
+  email         String
+  hmcCertNumber String?
+  status        SupplierStatus @default(PENDING)
+  users         User[]
+  products      Product[]
+  orders        Order[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model Postcode {
+  code                String   @id
+  active              Boolean  @default(false)
+  deliveryRadiusMiles Decimal?
+  deliveryFee         Decimal  @default(3.99)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+model Product {
+  id          String          @id @default(uuid())
+  supplierId  String
+  supplier    Supplier        @relation(fields: [supplierId], references: [id])
+  category    ProductCategory
+  name        String
+  description String?
+  basePrice   Decimal
+  status      ProductStatus   @default(LIVE)
+  orderItems  OrderItem[]
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+}
+
+model Order {
+  id             String      @id @default(uuid())
+  orderNumber    String      @unique
+  customerId     String?
+  customer       Customer?   @relation(fields: [customerId], references: [id])
+  guestEmail     String?
+  guestPhone     String?
+  addressId      String
+  address        Address     @relation(fields: [addressId], references: [id])
+  supplierId     String
+  supplier       Supplier    @relation(fields: [supplierId], references: [id])
+  status         OrderStatus @default(PENDING_PAYMENT)
+  subtotal       Decimal
+  deliveryFee    Decimal
+  totalAmount    Decimal
+  complexityFlag Boolean     @default(false)
+  tookanTaskId   String?
+  trackingUrl    String?
+  items          OrderItem[]
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+}
+
+model OrderItem {
+  id          String  @id @default(uuid())
+  orderId     String
+  order       Order   @relation(fields: [orderId], references: [id])
+  productId   String
+  product     Product @relation(fields: [productId], references: [id])
+  quantity    Int
+  priceAtTime Decimal
+
+  // Customisations
+  weight         String?
+  cutType        String?
+  fatPreference  String?
+  bonePreference String?
+  packingStyle   String?
+  specialNotes   String?
+
+  // Mince specific customisations
+  texture        Texture?
+  grind          Grind?
+  mincedFatLevel MincedFatLevel?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

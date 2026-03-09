@@ -1,0 +1,82 @@
+Meat Distribution Platform – 14 Day Development
+Plan (PostgreSQL Architecture)
+Phase 1: Database & Architecture (Days 1–2)
+Day 1 (Feb 24): Database Setup & Schema Design
+ Initialize a PostgreSQL database using a relational schema structure.
+ Design normalized tables for: products, orders, customers, suppliers, users, and order_items.
+ Define foreign key relationships (orders → customers, orders → suppliers, order_items →
+products).
+ Store all product customisation options as structured columns (weight, cut_type, fat_preference,
+bone_preference, packing_style, special_notes).
+ Ensure constraints, indexes, and proper data types are defined for performance and integrity.
+Day 2 (Feb 25): Roles & Access Logic
+ Implement role-based access control (RBAC) using relational user-role mapping.
+ Configure access levels for four user types: Customer, Supplier Admin, Ops Admin, and Super
+Admin.
+ Enforce strict row-level access policies to ensure suppliers only access their own orders.
+Phase 2: Backend Development (Days 3–5)
+Day 3 (Feb 26): Core API & Environment Setup
+ Initialize the Nest.js backend framework with PostgreSQL integration (TypeORM/Prisma).
+ Configure environment variables and database connection pooling.
+ Build APIs for catalogue retrieval and postcode validation logic.
+Day 4 (Feb 27): Integrations
+ Integrate Stripe for secure card payment processing.
+ Integrate Tookan for delivery dispatch and live tracking task creation.
+ Integrate Twilio to trigger SMS notifications on key order status updates.
+Day 5 (Feb 28): Advanced Order Logic
+
+ Develop dynamic pricing logic based on weight and customisation selections.
+ Build complexity flag logic for excessive customisation, routing flagged orders for admin review.
+ Integrate supplier preparation time into delivery slot calculation logic.
+Phase 3: Frontend Development (Days 6–8)
+Day 6 (Mar 1): Customer Web App (PWA) Foundation
+ Initialize the React frontend with mobile-first architecture.
+ Apply large tap targets and conversion-optimised UI patterns.
+ Build homepage and postcode gate logic (covered vs waitlist users).
+Day 7 (Mar 2): Browsing & Checkout
+ Build product catalogue and product detail pages.
+ Develop structured multi-step cart and checkout flow.
+ Ensure clean API integration with PostgreSQL-backed backend.
+Day 8 (Mar 3): Admin & Supplier Interfaces
+ Build internal Admin Panel for Ops and Super Admins.
+ Build mobile-optimised Supplier Dashboard.
+ Ensure dashboard queries use indexed relational queries for performance.
+Phase 4: Product Customisation Engine (Days 9–11)
+Day 9 (Mar 4): Standard Meat Customisations
+ Implement collapsible selection sections on product pages.
+ Add structured fields stored relationally: weight, cut_type, fat_preference, bone_preference,
+packing_style.
+ Add special_notes field (VARCHAR 150 constraint).
+ Configure default selections to be pre-selected to protect conversion rates.
+Day 10 (Mar 5): Mince Configuration
+ Implement conditional logic specific to minced meat products.
+ Add structured selectors:
+- Texture: Fine / Medium / Coarse
+
+- Grind: Once / Twice
+- Fat Level: Standard / Lean / Extra Lean
+ Store these options in dedicated relational columns for analytics and reporting.
+Day 11 (Mar 6): Supplier Customisation Display
+ Update Supplier Tablet view to display structured order breakdown.
+ Clearly separate and display:
+Product Name
+Weight
+Cut Style
+Fat Preference
+Packing Style
+Special Notes
+ Ensure data retrieval uses optimized JOIN queries.
+Phase 5: QA Testing & Launch Polish (Days 12–14)
+Day 12 (Mar 7): Functional & Integration Testing
+ Test full end-to-end checkout flow including Stripe webhooks.
+ Test Tookan task creation and Twilio SMS triggers.
+ Verify complexity flag logic triggers mandatory admin review.
+Day 13 (Mar 8): Performance & Security Testing
+ Conduct load testing to maintain page load under 3 seconds.
+ Enforce strict HTTPS across all environments.
+ Test RBAC and row-level permissions for supplier order isolation.
+Day 14 (Mar 9): Final Review & Launch Readiness
+ Resolve all QA-identified bugs.
+ Final mobile UI verification.
+ Validate relational data integrity and production readiness.
+

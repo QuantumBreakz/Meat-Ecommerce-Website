@@ -1,0 +1,7 @@
+/* Global wrapper styles if needed, mostly handled by index.css */
+.teza-app {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}

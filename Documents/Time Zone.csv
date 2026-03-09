@@ -1,0 +1,7 @@
+Team Member ID,Arrivy Team Member External ID,Email ID,Phone Number,Time Zone,Start Date,End Date,All Day,Start Time,End Time,Reason
+10100885,,johndoe@gmail.com,1234567890,"(UTC+04:00) Abu Dhabi, Muscat",2024-12-21,2024-12-21,TRUE,N/A,N/A,Personal
+10100887,1218,sarah@gmail.com,2345678901,"(UTC+02:00) Helsinki, Kiev, Riga, Sofia, Tallinn, Vilnius",2024-12-22,2024-12-22,FALSE,8:00:00,17:00:00,Doctor’s Appointment
+10100883,1203,jack@gmail.com,3456789012,(UTC+02:00) Beirut,2024-12-23,2024-12-23,FALSE,9:00:00,12:00:00,Personal
+10100881,1234,max@gmail.com,4567890123,"(UTC+09:00) Osaka, Sapporo, Tokyo",2024-12-24,2024-12-24,TRUE,N/A,N/A,Sick leave
+10100888,1229,johndoe@gmail.com,1234567890,"(UTC+05:00) Islamabad, Karachi",2024-12-25,2024-12-25,FALSE,13:00:00,16:00:00,Personal
+10100870,1219,johndoe@gmail.com,1234567890,(UTC+03:00) Minsk,2024-12-26,2024-12-26,FALSE,10:00:00,14:00:00,Personal

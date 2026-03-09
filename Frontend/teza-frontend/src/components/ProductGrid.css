@@ -1,0 +1,140 @@
+.figma-product-section {
+    padding: 100px 0;
+    background-color: #2b2b2e;
+    /* Dark slate background matching Figma */
+    color: #fff;
+}
+
+.figma-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.figma-section-header h2 {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+.figma-small-btn {
+    padding: 12px 24px;
+    font-size: 13px;
+    font-weight: 800;
+    border-radius: 4px;
+}
+
+.figma-product-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+}
+
+.figma-product-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.figma-product-card {
+    background-color: #38383c;
+    /* Slightly lighter card background */
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.figma-product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+.figma-large-card {
+    height: 100%;
+}
+
+.figma-card-img {
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+}
+
+.figma-large-card .figma-card-img {
+    height: 60%;
+    min-height: 420px;
+}
+
+.figma-small-product .figma-card-img {
+    height: 180px;
+}
+
+.figma-card-content {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.figma-card-content h3 {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+}
+
+.figma-small-product .figma-card-content h3 {
+    font-size: 13px;
+}
+
+.figma-card-content p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #bbb;
+    margin-bottom: 16px;
+    flex: 1;
+}
+
+.figma-small-product .figma-card-content p {
+    font-size: 11px;
+}
+
+.figma-more-info {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--accent-lime);
+    text-decoration: none;
+    display: inline-block;
+    margin-top: auto;
+    transition: color 0.3s ease;
+}
+
+.figma-small-product .figma-more-info {
+    font-size: 11px;
+}
+
+.figma-more-info:hover {
+    color: #fff;
+}
+
+@media (max-width: 1024px) {
+    .figma-product-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .figma-large-card .figma-card-img {
+        min-height: 300px;
+    }
+}
+
+@media (max-width: 600px) {
+    .figma-product-right {
+        grid-template-columns: 1fr;
+    }
+}

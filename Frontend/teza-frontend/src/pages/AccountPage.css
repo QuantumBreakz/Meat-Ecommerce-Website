@@ -1,0 +1,75 @@
+.account-page {
+    padding: 140px 0 100px;
+    background: #0a0a0a;
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: #fff;
+}
+
+.account-page h1 {
+    font-size: 40px;
+    font-weight: 800;
+    margin-bottom: 40px;
+    letter-spacing: -1px;
+}
+
+.account-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-bottom: 48px;
+}
+
+.account-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 32px;
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+}
+
+.account-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.account-card p {
+    font-size: 15px;
+    color: #ccc;
+    margin-bottom: 12px;
+}
+
+.account-card strong {
+    color: #888;
+    margin-right: 8px;
+    font-weight: 600;
+}
+
+.account-link {
+    display: block;
+    font-size: 15px;
+    color: var(--accent-lime);
+    font-weight: 700;
+    margin-bottom: 16px;
+    transition: transform 0.2s;
+}
+
+.account-link:hover {
+    transform: translateX(4px);
+    color: #fff;
+}
+
+.logout-btn {
+    padding: 16px 40px;
+    font-size: 15px;
+    border-radius: 12px;
+}
+
+@media (max-width: 768px) {
+    .account-grid {
+        grid-template-columns: 1fr;
+    }
+}

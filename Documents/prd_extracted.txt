@@ -1,0 +1,940 @@
+TEZA
+On-Demand Halal Meat & Poultry Platform
+TEZ (Fast) + TAZA (Fresh)
+PRODUCT REQUIREMENTS DOCUMENT
+Version 1.0  ·  MVP Phase  ·  East London Launch
+Date: February 2026
+Status: LOCKED FOR DEVELOPMENT
+ 
+1. Document Control
+
+This document is the single source of truth for the TEZA MVP build. Any changes to scope, features, or user flows must be agreed in writing and reflected as a new version of this document. Development begins only against a locked version.
+Field
+Detail
+Product Name
+TEZA
+Document Type
+Product Requirements Document (PRD)
+Version
+1.0 — MVP
+Status
+LOCKED
+Launch Target
+East London · ~10 Postcodes
+Prepared By
+TEZA Founding Team
+Date
+February 2026
+Tech Stack
+React · Nest.js · MongoDB · Stripe · Tookan · Twilio
+
+ 
+2. Product Overview
+
+2.1  What Is TEZA?
+TEZA is an on-demand halal meat and poultry delivery platform. Customers order premium HMC-certified cuts online, and TEZA delivers them from verified local butchers to the customer's door — cold, tracked, and within 3 hours.
+The name is a compound of two Urdu words: Tez (fast) and Taza (fresh). These are not brand values — they are operational commitments baked into every order.
+
+2.2  The Problem We Solve
+	•	Muslim families struggle to find reliable, traceable halal meat without visiting physical markets.
+	•	Existing online halal retailers are slow, use mechanical slaughter, or lack cold-chain discipline.
+	•	No platform currently offers on-demand halal delivery with live tracking in East London.
+
+2.3  The Promise
+TEZA Core Promise
+Farm-fresh, HMC-certified halal meat and poultry — delivered to your door, tracked live, in under 3 hours. If it is not fresh, we fix it.
+
+2.4  Scope: MVP vs Future
+Feature Area
+MVP (v1)
+Future (v2+)
+Products
+Beef, Lamb, Poultry, Goat
+Fish, Vegetables, Groceries, Ready-to-cook
+Geography
+~10 East London postcodes
+Wider London, other UK cities
+App
+Mobile-optimised web (PWA)
+Native iOS & Android apps
+Ordering
+Guest checkout + optional account
+Saved addresses, repeat orders, subscriptions
+Tracking
+Tookan live tracking link + SMS
+In-app real-time map
+Payments
+Card via Stripe
+Apple Pay, Google Pay, Buy Now Pay Later
+Loyalty
+None
+Points, referrals, family plans
+Supplier Tools
+Basic order dashboard
+Inventory, earnings, analytics
+Promotions
+None
+Discount codes, bundles, cross-sell
+Languages
+English only
+Urdu, Bengali, Arabic
+
+ 
+3. User Types & Roles
+
+TEZA has four distinct user types. Each has different access levels, interfaces, and responsibilities.
+
+Role
+Who They Are
+Primary Interface
+Access Level
+Customer
+End consumer ordering halal meat
+Customer Website / PWA
+Public — postcode gated
+Supplier Admin
+Butcher / supplier managing their orders
+Supplier Dashboard (web)
+Supplier — own orders only
+Ops Admin
+TEZA internal team member
+Admin Panel (web)
+Internal — all orders, all suppliers
+Super Admin
+TEZA founder / platform owner
+Admin Panel (web)
+Full — all data, all config, all users
+
+3.1  Customer
+	•	No account required to browse or order (guest checkout at MVP).
+	•	Account creation optional — enables order history and saved address.
+	•	Access gated by postcode. If postcode is not covered, customer is shown a waitlist form.
+	•	Can view live order tracking via Tookan link sent by SMS and email.
+	•	Can contact support via email or WhatsApp link.
+
+3.2  Supplier Admin
+	•	Each verified butcher / supplier has one login to the Supplier Dashboard.
+	•	Can see only their own incoming orders — no visibility of other suppliers.
+	•	Workflow: View order → Confirm acceptance → Mark as Prepared → Ready for pickup.
+	•	Cannot modify product prices or catalogue — that is controlled by Ops Admin.
+	•	Receives new order notification via SMS and dashboard alert.
+	•	Can flag an order as an issue (out of stock, delay) — triggers Ops Admin alert.
+
+3.3  Ops Admin
+	•	TEZA internal team. Can see all orders across all suppliers.
+	•	Can manage the product catalogue — add, edit, deactivate products.
+	•	Can manage postcode coverage — add or remove active postcodes.
+	•	Can view customer records and order history.
+	•	Can manually reassign or cancel orders.
+	•	Can view supplier performance (fulfilment rate, avg prep time).
+	•	Cannot change billing, platform settings, or user roles.
+
+3.4  Super Admin
+	•	Full platform access. Everything Ops Admin can do, plus:
+	•	Manage user accounts — create, edit, deactivate Ops Admin and Supplier Admin accounts.
+	•	View financial dashboard — gross revenue, Stripe payouts, refunds.
+	•	Configure platform settings — delivery fee, minimum order value, coverage radius.
+	•	Access raw data exports for any entity.
+	•	Manage supplier onboarding — approve, suspend, or offboard suppliers.
+
+ 
+4. Pages & Screens — Customer Web
+
+The customer-facing platform is a mobile-first web application. All pages must be fully responsive. The primary device is mobile (iOS Safari / Android Chrome). Desktop is secondary but must be fully functional.
+
+4.1  Page 1 — Homepage
+Purpose
+Convert a visitor into an order. The homepage has one job: get the customer's postcode and open the catalogue if covered.
+Wireframe — Desktop
+[ HOMEPAGE — DESKTOP — WIREFRAME ]
+
+  +------------------------------------------------------------------+
+  |  HEADER                                                          |
+  |  [TEZA logo]    How It Works  Our Meat  Coverage   [Sign In] [Order Now] |
+  +------------------------------------------------------------------+
+  |                                                                  |
+  |              DARK HERO — FULL WIDTH                             |
+  |                                                                  |
+  |         Farm-Fresh Halal Meat                                   |
+  |         From Farm to Plate in 3 Hours                           |
+  |                                                                  |
+  |   +-----------------------------------------------+             |
+  |   |  Postcode   |  Delivery   |  [Find Cuts ->]  |  SEARCH BOX |
+  |   |  [ E1 6RF ] |  ~45 min    |                  |             |
+  |   +-----------------------------------------------+             |
+  |                                                                  |
+  |   [HMC Cert]  [<3hrs]  [Live Track]  [Cold Chain]  [Halal]    |
+  |                                                                  |
+  +------------------------------------------------------------------+
+  |  BRAND RIBBON — Scrolling marquee: TEZ+TAZA=TEZA | HMC | 3hrs  |
+  +------------------------------------------------------------------+
+  |                                                                  |
+  |   CATEGORY ROW (horizontal scroll on mobile)                    |
+  |   [Beef]  [Lamb]  [Poultry]  [Goat]  [Fish-soon] [Veg-soon]  |
+  |                                                                  |
+  +------------------------------------------------------------------+
+  |                                                                  |
+  |   FEATURED PRODUCTS GRID (4 col desktop / 2 col mobile)         |
+  |   +----------+  +----------+  +----------+  +----------+        |
+  |   | Ribeye   |  | Lamb Leg |  | Chicken  |  | Goat Cut |        |
+  |   | £12.99   |  | £28.00   |  | £9.99    |  | £11.50   |        |
+  |   | [+ Add]  |  | [+ Add]  |  | [+ Add]  |  | [+ Add]  |        |
+  |   +----------+  +----------+  +----------+  +----------+        |
+  |                                                                  |
+  +------------------------------------------------------------------+
+  |  HOW IT WORKS — 5 steps horizontal                              |
+  |  [1.Postcode] > [2.Browse] > [3.Checkout] > [4.Track] > [5.Fresh] |
+  +------------------------------------------------------------------+
+  |  TRUST SECTION — HMC | Hand Slaughtered | Traceable | Ethical   |
+  +------------------------------------------------------------------+
+  |  CTA BANNER — Enter postcode to start your first order          |
+  +------------------------------------------------------------------+
+  |  FOOTER                                                          |
+  |  TEZA logo | Order | Platform | Company | © 2026 TEZA           |
+  +------------------------------------------------------------------+
+
+
+
+Wireframe — Mobile
+[ HOMEPAGE — MOBILE — WIREFRAME ]
+
+  +---------------------------+
+  | HEADER (sticky)           |
+  | [TEZA]          [= Menu]  |
+  +---------------------------+
+  |                           |
+  |  HERO (dark, full width)  |
+  |                           |
+  |  Farm-Fresh Halal Meat    |
+  |  Farm to Plate in 3 Hrs   |
+  |                           |
+  |  +-----------------------+|
+  |  | Postcode              ||
+  |  | [___________________] ||
+  |  | [ Find Cuts ->      ] ||
+  |  +-----------------------+|
+  |                           |
+  |  [HMC] [3hrs] [Live] [Cold]
+  |                           |
+  +---------------------------+
+  | RIBBON — scrolling text   |
+  +---------------------------+
+  | CATEGORIES (horiz. scroll)|
+  | [Beef][Lamb][Poultry][Goat]
+  +---------------------------+
+  | PRODUCTS (2-col grid)     |
+  | +--------+  +--------+   |
+  | |Ribeye  |  |Lamb Leg|   |
+  | |£12.99  |  |£28.00  |   |
+  | |[+ Add] |  |[+ Add] |   |
+  | +--------+  +--------+   |
+  | +--------+  +--------+   |
+  | |Chicken |  |Goat Cut|   |
+  | |£9.99   |  |£11.50  |   |
+  | |[+ Add] |  |[+ Add] |   |
+  | +--------+  +--------+   |
+  +---------------------------+
+  | HOW IT WORKS (vertical)   |
+  | 1. Postcode               |
+  | 2. Browse                 |
+  | 3. Checkout               |
+  | 4. Track Live             |
+  | 5. Fresh at Door          |
+  +---------------------------+
+  | FOOTER (compact)          |
+  | [TEZA] Order|Help|Privacy |
+  +---------------------------+
+
+
+Header Elements
+	•	Logo: TEZA wordmark — links to homepage
+	•	Desktop Nav: How It Works · Our Meat · Coverage · Sign In · Order Now (CTA button)
+	•	Mobile Nav: Hamburger menu — same links in a slide-out drawer
+	•	Sticky on scroll. Transparent over hero, white background when scrolled.
+	•	Cart icon with item count badge (appears when cart has items)
+Footer Elements
+	•	Logo + tagline: 'Tez (Fast) + Taza (Fresh). Farm to plate in 3 hours.'
+	•	Link columns: Order / Platform / Company
+	•	Live status indicator: green dot + 'Platform live · Accepting orders'
+	•	Bottom bar: © 2026 TEZA · Privacy Policy · Terms · Cookies
+	•	HMC certification badge
+
+Postcode Gate Logic
+This is the most critical interaction on the entire site.
+	•	Customer lands on homepage.
+	•	Enters postcode in search box.
+	•	System checks postcode against covered postcodes list (stored in MongoDB).
+	•	If COVERED → redirect to catalogue page with postcode stored in session.
+	•	If NOT COVERED → show modal: 'We're not in your area yet' + email capture form for waitlist.
+
+ 
+4.2  Page 2 — Product Catalogue
+Purpose
+Allow the customer to browse all available products, filter by category, and add items to cart.
+Wireframe — Catalogue Page
+[ CATALOGUE PAGE — WIREFRAME ]
+
+  +------------------------------------------------------------------+
+  |  HEADER (sticky) — same as homepage, cart icon shows item count  |
+  +------------------------------------------------------------------+
+  |                                                                  |
+  |  [< Change postcode: E1 6RF]     Delivering to E1 6RF           |
+  |                                                                  |
+  |  CATEGORY TABS (sticky below header)                            |
+  |  [All]  [Beef]  [Lamb]  [Poultry]  [Goat]  [Coming Soon...]    |
+  |                                                                  |
+  +------------------------------------------------------------------+
+  |  LEFT SIDEBAR (desktop) | PRODUCT GRID (main)                   |
+  |                         |                                        |
+  |  FILTER                 |  FEATURED BANNER (optional)           |
+  |  Category               |  'Fresh Lamb Leg in stock today'      |
+  |  [x] All                |                                        |
+  |  [ ] Beef               |  +----------+ +----------+ +----------+|
+  |  [ ] Lamb               |  |[img]     | |[img]     | |[img]     ||
+  |  [ ] Poultry            |  |Ribeye    | |Lamb Chops| |Chicken   ||
+  |  [ ] Goat               |  |Beef·Steak| |Lamb·Chops| |Poultry   ||
+  |                         |  |300g aged | |500g Bone | |1.5kg     ||
+  |  Sort by                |  |£12.99    | |£10.50    | |£9.99     ||
+  |  [Popularity v]         |  |[+ Add]   | |[+ Add]   | |[+ Add]   ||
+  |                         |  +----------+ +----------+ +----------+|
+  |  HMC Certified          |                                        |
+  |  [x] Show only          |  +----------+ +----------+ +----------+|
+  |      HMC items          |  | more...  | | more...  | | more...  ||
+  |      (all items are)    |  +----------+ +----------+ +----------+|
+  |                         |                                        |
+  +------------------------------------------------------------------+
+  |  FOOTER                                                          |
+  +------------------------------------------------------------------+
+
+
+Sticky Cart Bar (Mobile)
+[ STICKY CART — MOBILE BOTTOM BAR — WIREFRAME ]
+
+  +---------------------------+
+  | [Cart icon] 3 items       |
+  | Ribeye, Lamb, Chicken     |  <- fixed bottom bar appears when cart > 0
+  | Total: £33.48  [Checkout >]
+  +---------------------------+
+
+
+Product Card — Elements
+	•	Product image (or category emoji at MVP if no images)
+	•	Category label (Beef · Steak)
+	•	Product name
+	•	Weight and descriptor (300g · Dry aged)
+	•	Price (£12.99)
+	•	HMC badge (top right corner of image)
+	•	Add to cart button — shows quantity stepper once added (+/-)
+
+ 
+4.3  Page 3 — Product Detail
+Wireframe
+[ PRODUCT DETAIL PAGE — WIREFRAME ]
+
+  +------------------------------------------------------------------+
+  |  HEADER                                                          |
+  +------------------------------------------------------------------+
+  |  [< Back to catalogue]                                           |
+  |                                                                  |
+  |  +---------------------------+  +------------------------------+ |
+  |  |                           |  | Ribeye Steak                 | |
+  |  |   PRODUCT IMAGE / COLOUR  |  | Beef · Steak                 | |
+  |  |   BLOCK                   |  | ★★★★★ (4.8)                  | |
+  |  |                           |  |                              | |
+  |  |   [HMC Certified badge]   |  | £12.99                       | |
+  |  |                           |  | per 300g cut                 | |
+  |  +---------------------------+  |                              | |
+  |                                 | Weight: [300g v]             | |
+  |                                 |                              | |
+  |                                 | [  -  ] [ 1 ] [  +  ]       | |
+  |                                 | [  Add to Cart — £12.99   ]  | |
+  |                                 |                              | |
+  |                                 | Delivered in ~45 mins        | |
+  |                                 | [HMC] [Hand-slaughtered]     | |
+  |                                 +------------------------------+ |
+  |                                                                  |
+  |  DESCRIPTION TAB | NUTRITION TAB | SOURCING TAB                 |
+  |  ---------------------------------------------------------------  |
+  |  About this cut...                                               |
+  |  Our ribeye is sourced from British farms, dry-aged 21 days...   |
+  |                                                                  |
+  |  Supplier: [Name of butcher]  |  Cert No: HMC-XXXX             |
+  |                                                                  |
+  +------------------------------------------------------------------+
+  |  YOU MIGHT ALSO LIKE (related products — same category)          |
+  |  [Sirloin] [Mince] [Brisket]                                    |
+  +------------------------------------------------------------------+
+
+
+Product Detail — Data Fields
+	•	Name, category, sub-category
+	•	Price — per unit and per kg where relevant
+	•	Weight options (if multiple SKUs)
+	•	Description (rich text — stored in MongoDB document)
+	•	Sourcing info: supplier name, farm region, HMC certificate number
+	•	Handling notes: 'Keep refrigerated below 4°C'
+	•	Related products — same category, curated in MongoDB document
+
+ 
+4.4  Page 4 — Cart & Checkout
+Wireframe — Cart (Step 1 of 3)
+[ CART PAGE — STEP 1 OF 3 — WIREFRAME ]
+
+  +------------------------------------------------------------------+
+  |  HEADER                               CHECKOUT PROGRESS: 1 2 3  |
+  +------------------------------------------------------------------+
+  |                                                                  |
+  |  Your Order                             Delivering to: E1 6RF   |
+  |  ---------------------------------------------------------------- |
+  |                                                                  |
+  |  +----------------------------------------------------------+   |
+  |  | [img] Ribeye Steak · 300g                      £12.99   |   |
+  |  |       Beef · Steak           [-] [1] [+]      [Remove]  |   |
+  |  +----------------------------------------------------------+   |
+  |  | [img] Lamb Chops · 500g                        £10.50   |   |
+  |  |       Lamb · Chops           [-] [1] [+]      [Remove]  |   |
+  |  +----------------------------------------------------------+   |
+  |  | [img] Whole Chicken · 1.5kg                     £9.99   |   |
+  |  |       Poultry                [-] [1] [+]      [Remove]  |   |
+  |  +----------------------------------------------------------+   |
+  |                                                                  |
+  |  [+ Add more items]                                             |
+  |                                                                  |
+  |  ---------------------------------------------------------------- |
+  |                          Subtotal:               £33.48          |
+  |                          Delivery:               £3.99           |
+  |                          ─────────────────────────────           |
+  |                          Total:                  £37.47          |
+  |                                                                  |
+  |                          [Continue to Details ->]                |
+  |                                                                  |
+  +------------------------------------------------------------------+
+
+
+Wireframe — Details (Step 2 of 3)
+[ CHECKOUT — STEP 2: DELIVERY DETAILS — WIREFRAME ]
+
+  +------------------------------------------------------------------+
+  |  HEADER                               CHECKOUT PROGRESS: 1 2 3  |
+  +------------------------------------------------------------------+
+  |                                                                  |
+  |  Delivery Details                                                |
+  |                                                                  |
+  |  First Name [________________]   Last Name [________________]   |
+  |                                                                  |
+  |  Phone Number  [________________] (for SMS tracking updates)    |
+  |                                                                  |
+  |  Email  [_________________________________________________]     |
+  |                                                                  |
+  |  Delivery Address                                                |
+  |  Address Line 1  [____________________________________________]  |
+  |  Address Line 2  [____________________________________________]  |
+  |  Postcode        [E1 6RF — confirmed]                           |
+  |                                                                  |
+  |  Delivery Instructions (optional)                                |
+  |  [Leave at door / buzz flat 4 / etc...]                         |
+  |                                                                  |
+  |  [ ] Save my details for next time (creates account)            |
+  |                                                                  |
+  |  [< Back]                        [Continue to Payment ->]       |
+  |                                                                  |
+  +------------------------------------------------------------------+
+
+
+Wireframe — Payment (Step 3 of 3)
+[ CHECKOUT — STEP 3: PAYMENT — WIREFRAME ]
+
+  +------------------------------------------------------------------+
+  |  HEADER                               CHECKOUT PROGRESS: 1 2 3  |
+  +------------------------------------------------------------------+
+  |                                                                  |
+  |  ORDER SUMMARY (collapsible)                          £37.47    |
+  |  [3 items — Ribeye, Lamb, Chicken  v]                           |
+  |                                                                  |
+  |  Payment                                                         |
+  |  +---------------------------------------------------------+    |
+  |  |  Stripe Card Element                                    |    |
+  |  |  Card Number [ ____ ____ ____ ____ ]                    |    |
+  |  |  Expiry [MM/YY]     CVC [___]                          |    |
+  |  |  Name on card [___________________________]            |    |
+  |  +---------------------------------------------------------+    |
+  |                                                                  |
+  |  [  Place Order — £37.47  ]   <- primary CTA                   |
+  |                                                                  |
+  |  [Stripe logo] Secure payment · 256-bit SSL encrypted           |
+  |                                                                  |
+  |  By placing your order you agree to our Terms of Service.       |
+  |                                                                  |
+  +------------------------------------------------------------------+
+
+
+
+ 
+4.5  Page 5 — Order Confirmation
+[ ORDER CONFIRMATION — WIREFRAME ]
+
+  +------------------------------------------------------------------+
+  |  HEADER                                                          |
+  +------------------------------------------------------------------+
+  |                                                                  |
+  |              [  Tick icon  ]                                     |
+  |         Order Confirmed — Thank you!                            |
+  |                                                                  |
+  |              Order #TZ-3042                                      |
+  |      Estimated delivery: 45 minutes                             |
+  |                                                                  |
+  |  +----------------------------------------------------------+   |
+  |  | What happens next:                                        |   |
+  |  | 1. Your order is with the butcher now                    |   |
+  |  | 2. We'll SMS you when your rider is on the way           |   |
+  |  | 3. Track live using the link in your SMS / email         |   |
+  |  +----------------------------------------------------------+   |
+  |                                                                  |
+  |              [  Track My Order  ]                               |
+  |                                                                  |
+  |  Order Summary                                                   |
+  |  Ribeye Steak 300g ..................... £12.99                  |
+  |  Lamb Chops 500g ....................... £10.50                  |
+  |  Whole Chicken 1.5kg .................. £9.99                   |
+  |  Delivery ............................ £3.99                    |
+  |  Total ............................... £37.47                   |
+  |                                                                  |
+  |  Delivering to: 12 Example Street, E1 6RF                      |
+  |                                                                  |
+  +------------------------------------------------------------------+
+
+
+Post-Order Actions
+	•	SMS sent immediately: order confirmed + estimated time.
+	•	Second SMS when rider dispatched: tracking link from Tookan.
+	•	Email: order summary + tracking link.
+	•	If account created: order appears in account history.
+
+ 
+4.6  Pages 6–8 — Customer Account
+Account is optional at MVP. Customers who opt in during checkout can access:
+	•	Page 6 — Sign In / Register
+	•	Page 7 — Account Dashboard (order history, saved address)
+	•	Page 8 — Order Detail (single order view with status and items)
+
+[ ACCOUNT DASHBOARD — WIREFRAME ]
+
+  +------------------------------------------------------------------+
+  |  HEADER                                              [Sign Out]  |
+  +------------------------------------------------------------------+
+  |                                                                  |
+  |  Hello, Ahmed                         Delivering to: E1 6RF     |
+  |                                                                  |
+  |  [Order Again]  [Edit Address]  [Change Password]               |
+  |                                                                  |
+  |  YOUR ORDERS                                                     |
+  |  +----------------------------------------------------------+   |
+  |  | #TZ-3042 · Today 14:32 · £37.47 · DELIVERED      [View] |   |
+  |  +----------------------------------------------------------+   |
+  |  | #TZ-2989 · Feb 18 · £22.50 · DELIVERED            [View] |   |
+  |  +----------------------------------------------------------+   |
+  |  | #TZ-2801 · Feb 12 · £45.00 · DELIVERED            [View] |   |
+  |  +----------------------------------------------------------+   |
+  |                                                                  |
+  +------------------------------------------------------------------+
+
+
+
+ 
+5. Supplier Dashboard
+
+A separate web interface for verified butchers and suppliers. Accessed via a unique login. Mobile-optimised — most suppliers will use this on a tablet or phone in their shop.
+
+5.1  Supplier Dashboard — Pages
+	•	Page S1 — Login
+	•	Page S2 — Order Queue (main view)
+	•	Page S3 — Order Detail
+	•	Page S4 — My Profile (contact details — read only at MVP)
+
+[ SUPPLIER DASHBOARD — ORDER QUEUE — WIREFRAME ]
+
+  +------------------------------------------------------------------+
+  | TEZA Supplier Portal          [Ahmed's Butchers]  [Sign Out]     |
+  +------------------------------------------------------------------+
+  |                                                                  |
+  |  NEW ORDERS (3)          IN PREP (2)          READY (1)         |
+  |  +-----------------+  +-----------------+  +-----------------+  |
+  |  | #TZ-3042        |  | #TZ-3039        |  | #TZ-3035        |  |
+  |  | 14:32 · £37.47  |  | 14:20 · £22.50  |  | 13:55 · £45.00  |  |
+  |  | 3 items         |  | 2 items         |  | 4 items         |  |
+  |  | ETA: 45 mins    |  | ETA: 20 mins    |  | Rider assigned  |  |
+  |  |                 |  |                 |  |                 |  |
+  |  | [Accept Order]  |  | [Mark Ready]    |  | [View Details]  |  |
+  |  | [View Details]  |  | [View Details]  |  |                 |  |
+  |  +-----------------+  +-----------------+  +-----------------+  |
+  |                                                                  |
+  |  COMPLETED TODAY (12)           [View All]                      |
+  |  +----------------------------------------------------------+   |
+  |  | #TZ-3030 · 13:10 · £18.99 · DELIVERED                   |   |
+  |  | #TZ-3025 · 12:45 · £31.50 · DELIVERED                   |   |
+  |  +----------------------------------------------------------+   |
+  |                                                                  |
+  +------------------------------------------------------------------+
+
+
+Supplier Order Workflow
+	•	New order arrives → dashboard alert + SMS to supplier.
+	•	Supplier views order detail — items, quantities, delivery address area.
+	•	Supplier clicks Accept — status moves to IN PREP.
+	•	Supplier prepares and cold-packs the order.
+	•	Supplier clicks Mark Ready — Tookan notified, rider dispatched.
+	•	Rider collects — status moves to OUT FOR DELIVERY automatically via Tookan webhook.
+	•	Delivery confirmed — status moves to DELIVERED.
+
+ 
+6. Admin Panel (Ops Admin & Super Admin)
+
+A separate internal web interface for TEZA team members. Desktop-primary. Accessed via a secure login with role-based access control.
+
+6.1  Admin Panel — Pages & Access
+Page
+Description
+Ops Admin
+Super Admin
+A1 — Login
+Secure admin login with 2FA
+Yes
+Yes
+A2 — Dashboard
+KPIs: orders today, revenue, active riders, issues
+Yes
+Yes
+A3 — All Orders
+Full order list with filters, search, status
+Yes
+Yes
+A4 — Order Detail
+Single order — all data, manual override actions
+Yes
+Yes
+A5 — Product Catalogue
+Add / edit / deactivate products and categories
+Yes
+Yes
+A6 — Postcode Manager
+Add / remove covered postcodes, set active/inactive
+Yes
+Yes
+A7 — Suppliers
+View all suppliers, performance stats
+View only
+Full
+A8 — Supplier Detail
+Approve, suspend, edit supplier
+View only
+Full
+A9 — Customers
+View customer accounts and order history
+Yes
+Yes
+A10 — User Management
+Create / edit Ops Admin and Supplier accounts
+No
+Yes
+A11 — Financial
+Revenue, Stripe payouts, refunds, margins
+No
+Yes
+A12 — Platform Config
+Delivery fee, min order, coverage radius settings
+No
+Yes
+
+[ ADMIN DASHBOARD — A2 — WIREFRAME ]
+
+  +------------------------------------------------------------------+
+  | TEZA Admin                [Ops Admin: Sarah]         [Sign Out]  |
+  +------------------------------------------------------------------+
+  | [Dashboard] [Orders] [Products] [Postcodes] [Suppliers] [Config] |
+  +------------------------------------------------------------------+
+  |                                                                  |
+  |  TODAY — Friday 20 Feb 2026                                      |
+  |                                                                  |
+  |  +----------+  +----------+  +----------+  +----------+         |
+  |  | Orders   |  | Revenue  |  | Avg Time |  | Issues   |         |
+  |  |   47     |  | £1,842   |  |  38 min  |  |    2     |         |
+  |  | +12% MTD |  | +8% MTD  |  | -5 min   |  | [Action] |         |
+  |  +----------+  +----------+  +----------+  +----------+         |
+  |                                                                  |
+  |  LIVE ORDERS (14)                                    [View All] |
+  |  +----------------------------------------------------------+   |
+  |  | #TZ-3042 · E1 6RF · £37.47 · PREP · ETA 14:45   [View]  |   |
+  |  | #TZ-3041 · E3 2AA · £22.00 · EN ROUTE · ETA 14:38 [View] |   |
+  |  | #TZ-3040 · E6 5BB · £15.50 · NEW         [Assign] [View] |   |
+  |  +----------------------------------------------------------+   |
+  |                                                                  |
+  |  ISSUES FLAGGED (2)                                  [View All] |
+  |  | #TZ-3038 · Supplier: out of lamb leg · [Resolve]            |
+  |  | #TZ-3033 · Customer: no delivery · [Investigate]            |
+  |                                                                  |
+  +------------------------------------------------------------------+
+
+
+[ ADMIN — PRODUCT CATALOGUE (A5) — WIREFRAME ]
+
+  +------------------------------------------------------------------+
+  | Products                              [+ Add Product]            |
+  +------------------------------------------------------------------+
+  | Search [________________] Filter: [All Categories v] [Active v]  |
+  +------------------------------------------------------------------+
+  | NAME              | CATEGORY | PRICE  | STOCK  | STATUS | EDIT  |
+  +-------------------+----------+--------+--------+--------+-------+
+  | Ribeye Steak 300g | Beef     | £12.99 | Active | LIVE   | [Edit]|
+  | Lamb Leg ~2kg     | Lamb     | £28.00 | Active | LIVE   | [Edit]|
+  | Whole Chicken 1.5 | Poultry  | £9.99  | Active | LIVE   | [Edit]|
+  | Goat Curry Cut 1k | Goat     | £11.50 | Active | LIVE   | [Edit]|
+  | Cod Fillet (soon) | Fish     | £14.00 | -      | HIDDEN | [Edit]|
+  +-------------------+----------+--------+--------+--------+-------+
+
+
+
+ 
+7. Notifications — All User Types
+
+Trigger
+Recipient
+Channel
+Message
+Order placed
+Customer
+SMS + Email
+Your TEZA order #TZ-XXXX is confirmed. Est. 45 mins.
+Order accepted by supplier
+Customer
+SMS
+Your order is being prepared. We'll update you when it's on its way.
+Rider assigned / en route
+Customer
+SMS
+Your order is on the way! Track live: [Tookan link]
+Order delivered
+Customer
+SMS + Email
+Your TEZA order has been delivered. Enjoy!
+New order received
+Supplier
+SMS + Dashboard
+New order #TZ-XXXX · £XX.XX · Action required.
+Order flagged / issue
+Ops Admin
+Dashboard + Email
+Issue flagged on order #TZ-XXXX — review required.
+New supplier signup
+Super Admin
+Email
+New supplier application received — review in admin.
+
+ 
+8. Data Architecture
+
+TEZA uses MongoDB as its primary database. All entities are stored as JSON documents, enabling flexible product schemas across categories. The following outlines the key collections and their core fields.
+
+8.1  MongoDB Collections
+Collection
+Key Fields
+Notes
+products
+name, category, subcategory, price, weight, description, supplierId, hmc_cert, images, status, relatedProducts[]
+Flexible schema — each category can have unique fields
+orders
+orderId, customerId, items[], total, deliveryFee, status, postcodeId, supplierId, tookanTaskId, timestamps
+Core transactional record
+customers
+name, email, phone, addresses[], orderHistory[], createdAt
+Optional — guest orders stored without customer link
+suppliers
+name, contact, address, hmc_cert, status, assignedPostcodes[]
+Approved by Super Admin
+postcodes
+code, active, supplierId, deliveryRadius, deliveryFee
+Controls coverage gate
+users
+name, email, role, supplierId, status, lastLogin
+All admin and supplier logins
+notifications
+type, recipientId, channel, message, status, sentAt
+Log of all SMS and emails sent
+
+8.2  Order Status Flow
+[ ORDER STATUS STATE MACHINE — WIREFRAME ]
+
+  PENDING_PAYMENT
+       |
+       v  (Stripe payment confirmed)
+  CONFIRMED
+       |
+       v  (Supplier accepts)
+  IN_PREPARATION
+       |
+       v  (Supplier marks ready)
+  READY_FOR_PICKUP
+       |
+       v  (Tookan webhook: rider collected)
+  OUT_FOR_DELIVERY
+       |
+       v  (Tookan webhook: delivered)
+  DELIVERED
+       |
+       +---> ISSUE_FLAGGED  (supplier or ops flags a problem)
+       |
+       +---> CANCELLED      (before pickup only)
+       |
+       +---> REFUNDED       (post-delivery, customer complaint)
+
+
+
+ 
+9. Third-Party Integrations
+
+Service
+Purpose
+Trigger
+Notes
+Stripe
+Payment processing
+Checkout — card payment
+Webhooks confirm payment before order creation
+Tookan
+Delivery dispatch + tracking
+Order moves to READY_FOR_PICKUP
+API creates task, assigns rider, returns tracking URL
+Twilio
+SMS notifications
+Key order status changes
+Sent from Nest.js service on status events
+MongoDB Atlas
+Database hosting
+Always on
+Cloud hosted. Nest.js connects via Mongoose
+Vercel
+Frontend hosting
+Always on
+React app deployed and served from Vercel CDN
+
+9.1  Tookan Integration Flow
+	•	Order status changes to READY_FOR_PICKUP in MongoDB.
+	•	Nest.js calls Tookan Create Task API with pickup address (supplier) and delivery address (customer).
+	•	Tookan assigns nearest available rider automatically.
+	•	Tookan returns task ID and customer tracking URL.
+	•	Tracking URL stored on order document in MongoDB.
+	•	Tracking URL sent to customer via Twilio SMS.
+	•	Tookan sends webhooks on status changes (collected, delivered).
+	•	Nest.js receives webhooks → updates order status in MongoDB.
+
+ 
+10. Non-Functional Requirements
+
+Requirement
+Standard
+Notes
+Performance
+Page load < 2.5s on 4G mobile
+Core Web Vitals: LCP < 2.5s, CLS < 0.1
+Availability
+99.5% uptime
+Vercel + MongoDB Atlas handle this by default
+Security
+HTTPS everywhere · No plain text passwords
+Stripe handles card data — never stored in TEZA DB
+Mobile-first
+Fully functional on iOS Safari + Android Chrome
+Test on both before launch
+Accessibility
+WCAG 2.1 AA minimum
+Form labels, alt text, contrast ratios
+Data retention
+Orders retained minimum 7 years
+UK food business legal requirement
+GDPR
+Customer data handled per UK GDPR
+Privacy policy required at launch
+
+ 
+11. Out of Scope — MVP v1
+
+The following are explicitly excluded from the MVP build. Any request to add these during development must be deferred to v2 and documented as a change request.
+
+LOCKED OUT OF SCOPE — DO NOT BUILD IN v1
+Native iOS app · Native Android app · Loyalty / points scheme · Discount codes or promotions · Multi-language support (Urdu, Arabic, Bengali) · Fish category · Vegetables category · Groceries category · Subscription or recurring orders · Ratings and reviews system · In-app live map tracking (Tookan link only) · Supplier earnings dashboard · Financial reporting beyond basic Super Admin view · Push notifications (SMS only at MVP) · WhatsApp integration
+
+ 
+12. Launch Coverage — East London
+
+TEZA MVP will launch covering approximately 10 postcodes in East London. The exact list is to be confirmed by the founding team based on supplier locations and demand data. The table below represents the initial target zones.
+
+Postcode
+Area
+Active at Launch
+Notes
+E1
+Whitechapel / Stepney
+Yes
+High Muslim population density — priority zone
+E2
+Bethnal Green
+Yes
+Strong demand signal
+E3
+Bow
+Yes
+
+E6
+East Ham
+Yes
+Large Bengali and Pakistani community
+E7
+Forest Gate
+Yes
+
+E12
+Manor Park
+Yes
+
+E13
+Plaistow
+Yes
+
+E14
+Poplar / Canary Wharf
+TBC
+Confirm supplier reach
+E15
+Stratford
+Yes
+
+E16
+Custom House
+TBC
+Confirm supplier reach
+
+ 
+13. Document Sign-Off
+
+This document is locked for development upon signature. Any changes to requirements after sign-off require a formal Change Request and a new document version.
+
+
+Role
+Name
+Signature
+Date
+Founder / Product Owner
+
+___________________________
+
+Lead Developer
+
+___________________________
+
+Ops Lead
+
+___________________________
+
+
+
+Version History
+v1.0 — February 2026 — Initial locked PRD for MVP development. East London launch. React + Nest.js + MongoDB + Stripe + Tookan + Twilio.

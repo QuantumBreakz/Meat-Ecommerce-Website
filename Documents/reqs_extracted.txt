@@ -1,0 +1,87 @@
+TEZA
+Functional Requirements Document
+Full Customisation MVP – Premium Build
+Version 1.0 – Locked Scope
+
+1. Product Customisation (Mandatory)
+
+All meat products must support structured customisation.
+
+Options must be displayed in collapsible grouped sections.
+
+Default selections must be pre-selected to protect conversion rate.
+
+All option data must be stored as structured fields (not concatenated text).
+2. Required Customisation Categories
+
+Weight Selector (e.g., 1kg, 1.5kg, 2kg)
+
+Cut Type (Curry Small, Medium, Large, Chops, Boneless, Whole)
+
+Fat Preference (Standard, Less Fat, No Fat)
+
+Bone Preference (Bone In / Boneless where applicable)
+
+Packing Style (Single Pack, 2 Packs, 4 Packs, Individually Packed)
+
+Special Instructions (Max 150 characters)
+3. Mince Configuration Logic
+
+Texture: Fine / Medium / Coarse
+
+Grind: Once / Twice
+
+Fat Level: Standard / Lean / Extra Lean
+4. Order Display Requirements (Supplier Tablet)
+
+Orders must display in clean structured layout:
+
+Product Name
+
+Weight
+
+Cut Style
+
+Fat Preference
+
+Packing Style
+
+Special Notes
+5. Operational Safeguards
+
+
+System must include complexity flag for excessive customisation.
+
+Admin review required for flagged orders.
+
+Prep time must integrate into delivery slot logic.
+6. UX & UI Requirements
+
+Mobile-first design.
+
+Large tap targets.
+
+Collapsible selection sections.
+
+Dynamic pricing updates based on weight.
+7. Admin Controls
+
+Modify product options.
+
+Enable/disable specific customisations.
+
+Export order data (CSV).
+
+Modify delivery cutoff times.
+8. Performance & Security
+
+Page load under 3 seconds.
+
+Smooth checkout flow.
+
+Stripe integration.
+
+HTTPS enforcement.
+
+Role-based access control.
+

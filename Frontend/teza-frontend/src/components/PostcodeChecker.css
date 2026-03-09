@@ -1,0 +1,105 @@
+.postcode-checker-container {
+    background: rgba(20, 20, 22, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 32px;
+    max-width: 480px;
+}
+
+.pc-title {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.pc-subtitle {
+    color: #a0a0a0;
+    font-size: 12px;
+    margin-bottom: 16px;
+    line-height: 1.4;
+}
+
+.pc-form {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.pc-input {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #fff;
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+}
+
+.pc-input:focus {
+    border-color: var(--accent-lime);
+    box-shadow: 0 0 0 2px rgba(182, 255, 93, 0.1);
+}
+
+.pc-input::placeholder {
+    color: #555;
+    text-transform: none;
+}
+
+.pc-btn {
+    padding: 0 24px;
+    font-size: 13px;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.pc-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.pc-result-banner {
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    animation: fadeIn 0.3s ease;
+}
+
+.pc-result-banner.success {
+    background: rgba(182, 255, 93, 0.1);
+    border: 1px solid rgba(182, 255, 93, 0.2);
+    color: var(--accent-lime);
+}
+
+.pc-result-banner.error {
+    background: rgba(235, 87, 87, 0.1);
+    border: 1px solid rgba(235, 87, 87, 0.2);
+    color: #ff6b6b;
+}
+
+.pc-result-details {
+    display: flex;
+    gap: 16px;
+    margin-top: 8px;
+    font-size: 11px;
+    color: #fff;
+    opacity: 0.9;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

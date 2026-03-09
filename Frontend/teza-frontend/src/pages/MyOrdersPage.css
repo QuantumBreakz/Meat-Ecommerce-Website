@@ -1,0 +1,90 @@
+.orders-page {
+    padding: 140px 0 100px;
+    background: #0a0a0a;
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: #fff;
+}
+
+.orders-page h1 {
+    font-size: 40px;
+    font-weight: 800;
+    margin-bottom: 40px;
+    letter-spacing: -1px;
+}
+
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.order-card {
+    display: block;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 32px;
+    border-radius: 20px;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    backdrop-filter: blur(20px);
+    text-decoration: none;
+    color: inherit;
+}
+
+.order-card:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.order-header strong {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.status-badge {
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #000;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.order-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+    color: #888;
+}
+
+.order-total {
+    font-weight: 800;
+    color: var(--accent-lime);
+    font-size: 18px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 100px 0;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 20px;
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.empty-state p {
+    font-size: 18px;
+    color: #888;
+    margin-bottom: 24px;
+}

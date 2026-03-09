@@ -1,0 +1,115 @@
+.admin-login-layout {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #0d0d0f;
+    /* dark slate */
+    background-image: radial-gradient(circle at top right, rgba(182, 255, 93, 0.05), transparent 400px);
+    font-family: 'Inter', sans-serif;
+    padding: 24px;
+}
+
+.admin-login-card {
+    background: #161618;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 440px;
+    padding: 40px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.admin-login-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.admin-login-header h2 {
+    font-family: 'Brush Script MT', cursive;
+    color: var(--accent-lime);
+    font-size: 42px;
+    margin-bottom: 8px;
+    text-shadow: 0 0 20px rgba(182, 255, 93, 0.2);
+}
+
+.admin-error-msg {
+    background: rgba(235, 87, 87, 0.1);
+    color: #eb5757;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    text-align: center;
+    margin-bottom: 24px;
+    border: 1px solid rgba(235, 87, 87, 0.2);
+}
+
+.admin-login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.admin-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.admin-form-group label {
+    font-size: 12px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.admin-form-group input {
+    background: #0a0a0c;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    padding: 14px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.admin-form-group input:focus {
+    border-color: var(--accent-lime);
+    box-shadow: 0 0 0 2px rgba(182, 255, 93, 0.1);
+}
+
+.admin-login-btn {
+    margin-top: 12px;
+    padding: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    width: 100%;
+}
+
+.admin-login-footer {
+    margin-top: 32px;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 24px;
+}
+
+.admin-login-footer p {
+    font-size: 11px;
+    color: #666;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.back-to-site {
+    color: #888;
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s;
+}
+
+.back-to-site:hover {
+    color: #fff;
+}
